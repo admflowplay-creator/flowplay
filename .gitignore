@@ -1,0 +1,38 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+google-services.json
+
+# Node / Web
+node_modules/
+dist/
+.firebase/
+firebase-debug.log
+
+# Python / Backend
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-journal
+
+# Segredos e variáveis locais
+.env
+*.local
+*firebase-adminsdk*.json
+serviceAccount*.json
+service-account*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

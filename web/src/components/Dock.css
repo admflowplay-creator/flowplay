@@ -1,0 +1,133 @@
+/* Dock central flutuante de vidro fosco (estilo Apple TV OS) */
+.dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(24, 22, 32, 0.65);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Pílula ativa: desliza entre as abas */
+.dock-pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--sunset), var(--magenta));
+  box-shadow:
+    0 8px 22px -8px rgba(255, 0, 122, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.38s var(--ease-out),
+    width 0.38s var(--ease-out);
+}
+
+.dock-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s;
+}
+
+.dock-item svg {
+  flex: none;
+  transition: filter 0.2s;
+}
+
+.dock-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dock-item.is-active {
+  color: #fff;
+  font-weight: 700;
+  background: transparent;
+}
+
+/* Ícone "iluminado" na aba ativa */
+.dock-item.is-active svg {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+}
+
+/* Foco D-pad / teclado: anel branco + leve escala */
+.dock-item:focus-visible {
+  outline: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92);
+  transform: scale(1.06);
+}
+
+.dock-item.is-active:focus-visible {
+  background: transparent;
+}
+
+/* Telas médias: só ícones (o nome aparece no title e na aba ativa) */
+@media (max-width: 1080px) and (min-width: 761px) {
+  .dock-item {
+    padding: 0 14px;
+  }
+  .dock-item:not(.is-active) .dock-label {
+    display: none;
+  }
+}
+
+/* Celular: o mesmo Dock vira a barra inferior flutuante */
+@media (max-width: 760px) {
+  .dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 30;
+    justify-content: space-between;
+    padding: 5px;
+    background: rgba(24, 22, 32, 0.78);
+  }
+  .dock-pill {
+    top: 5px;
+    bottom: 5px;
+  }
+  .dock-item {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    height: 54px;
+    padding: 0 4px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    min-width: 0;
+  }
+  .dock-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dock-item:focus-visible {
+    transform: none;
+  }
+}

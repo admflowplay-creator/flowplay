@@ -1,0 +1,154 @@
+.hubs {
+  position: relative;
+  z-index: 2;
+  margin-top: -18px;
+  padding: 0 var(--safe-x);
+}
+
+.hubs-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding: 12px 4px 16px;
+  scrollbar-width: none;
+}
+
+.hubs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hub {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 7;
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--slate);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+
+/* Borda Liquid Kinetic (acende no hover/foco/selecionado). */
+.hub::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--kinetic-h);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+/* Onda de brilho sutil no fundo. */
+.hub-wave {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 55% at 30% 60%, rgba(255, 85, 0, 0.35), transparent 70%),
+    radial-gradient(45% 60% at 70% 40%, rgba(104, 0, 255, 0.38), transparent 70%),
+    radial-gradient(30% 40% at 50% 50%, rgba(255, 0, 122, 0.3), transparent 70%);
+  opacity: 0;
+  transform: translateX(-12%) rotate(0deg);
+  transition: opacity 0.35s;
+}
+
+.hub-name {
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hub:hover,
+.hub:focus-visible,
+.hub.is-selected {
+  outline: none;
+  transform: scale(var(--focus-scale));
+  box-shadow: 0 18px 40px -14px rgba(255, 0, 122, 0.45);
+}
+
+.hub:hover::before,
+.hub:focus-visible::before,
+.hub.is-selected::before {
+  opacity: 1;
+}
+
+.hub:hover .hub-wave,
+.hub:focus-visible .hub-wave,
+.hub.is-selected .hub-wave {
+  opacity: 1;
+  animation: hub-wave 5s ease-in-out infinite alternate;
+}
+
+@keyframes hub-wave {
+  to {
+    transform: translateX(12%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub:hover .hub-wave,
+  .hub:focus-visible .hub-wave,
+  .hub.is-selected .hub-wave {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hubs {
+    margin-top: 0;
+  }
+  .hubs-track {
+    grid-template-columns: repeat(6, 128px);
+    gap: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------- filtro ativo */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 18px var(--safe-x) 0;
+  font-size: 15px;
+  color: var(--text-2);
+  animation: hc-content-in 0.4s var(--ease-out) both;
+}
+
+.filter-label b {
+  color: #fff;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(24, 22, 32, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.2s, transform 0.2s var(--ease-out);
+}
+
+.filter-chip:hover,
+.filter-chip:focus-visible {
+  outline: none;
+  transform: scale(var(--focus-scale));
+  box-shadow: inset 0 0 0 2px var(--magenta), 0 0 20px rgba(255, 0, 122, 0.35);
+}

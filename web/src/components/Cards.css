@@ -1,0 +1,458 @@
+.card {
+  --card-w: clamp(240px, 24vw, 340px);
+  position: relative;
+  display: block;
+  width: var(--card-w);
+  border-radius: var(--radius-m);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.card-poster {
+  --card-w: clamp(132px, 12.5vw, 196px);
+}
+
+.card-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: inherit;
+}
+
+.card-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.8);
+  transition: box-shadow 0.22s;
+}
+
+.card-poster .card-art {
+  aspect-ratio: 2 / 3;
+}
+
+.art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+}
+
+.card:is(:hover, :focus-visible, :focus-within) .art-img {
+  transform: scale(1.04);
+}
+
+/* Degradê escuro nas bordas para manter a leitura sobre a foto. */
+.has-scrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(9, 9, 15, 0.92) 0%, rgba(9, 9, 15, 0.35) 38%, transparent 62%),
+    linear-gradient(180deg, rgba(9, 9, 15, 0.55) 0%, transparent 28%);
+  pointer-events: none;
+}
+
+.card-art > :not(.art-img) {
+  z-index: 1;
+}
+
+/* Foco/hover: cresce 1.06x com borda neon Sunset → Magenta. */
+.card:is(:hover, :focus-visible, :focus-within) {
+  transform: scale(var(--focus-scale));
+  z-index: 1;
+}
+
+.card:is(:focus-visible, :focus-within) .card-art {
+  box-shadow: 0 0 0 2px var(--magenta), 0 16px 40px -10px rgba(255, 0, 122, 0.55);
+}
+
+.card-art-title,
+.card-poster-title {
+  position: absolute;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.card-art-title {
+  left: 14px;
+  bottom: 16px;
+  right: 14px;
+  font-size: 18px;
+  line-height: 1.05;
+}
+
+.card-poster-title {
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  font-size: 17px;
+  line-height: 1.05;
+}
+
+.card-corner {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.glass-badge {
+  background: rgba(9, 9, 15, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.free-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--violet);
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+.card-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(9, 9, 15, 0.55);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.card:is(:hover, :focus-visible, :focus-within) .card-play {
+  opacity: 1;
+  transform: none;
+}
+
+.card-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+  height: 4px;
+}
+
+.card-progress > span {
+  background: var(--magenta);
+  border-radius: 0;
+}
+
+.card-progress.kinetic > span {
+  background: var(--kinetic-h);
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 2px 0;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- canais */
+.channel-logo-slot {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+}
+
+.channel-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(9, 9, 15, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.channel-logo b {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.channel-logo small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.channel-logo.s b {
+  font-size: 12px;
+}
+
+.watching-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 6px;
+  background: var(--kinetic-h);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(255, 0, 122, 0.45);
+}
+
+/* Equalizador animado: "está tocando agora" */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.eq i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #fff;
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+
+.eq i {
+  transform-origin: bottom;
+}
+
+.channel-card.is-watching .card-art {
+  box-shadow: 0 0 0 2px var(--magenta), 0 16px 40px -14px rgba(255, 0, 122, 0.5);
+}
+
+.fav-btn {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(9, 9, 15, 0.6);
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.fav-btn.on {
+  color: #ffc23d;
+}
+
+.channel-card:is(:hover, :focus-within) .fav-btn,
+.fav-btn:focus-visible {
+  opacity: 1;
+}
+
+.channel-card:is(:hover, :focus-within) .free-badge {
+  opacity: 0;
+}
+
+.fav-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--magenta);
+}
+
+@media (hover: none) {
+  .fav-btn {
+    opacity: 1;
+  }
+  .free-badge {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- prévia expandida (hover/foco 650 ms) */
+.card-poster.is-expanded {
+  opacity: 0.35;
+}
+
+.card-pop {
+  position: absolute;
+  z-index: 60;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--slate);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 34px 70px -18px rgba(0, 0, 0, 0.95),
+    0 0 50px -20px rgba(255, 0, 122, 0.45);
+  transform-origin: center top;
+  animation: card-pop-in 0.28s var(--ease-out) both;
+}
+
+/* Começa no tamanho do card e cresce até 1.15x. */
+@keyframes card-pop-in {
+  from {
+    opacity: 0.4;
+    transform: scale(var(--from, 0.87));
+  }
+}
+
+.card-pop-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-pop-art {
+  position: absolute;
+  inset: 0;
+}
+
+.card-pop-media .preview-video {
+  z-index: 1;
+}
+
+.card-pop-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(0deg, rgba(24, 22, 32, 0.95) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.card-pop-title {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.card-pop-body {
+  padding: 10px 12px 14px;
+}
+
+.card-pop-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pop-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s, background-color 0.18s;
+}
+
+.pop-btn:hover,
+.pop-btn:focus-visible {
+  outline: none;
+  transform: scale(1.1);
+  box-shadow: inset 0 0 0 2px #fff, 0 0 18px rgba(255, 0, 122, 0.45);
+}
+
+.pop-btn.pop-play {
+  color: #09090f;
+  background: #fff;
+  box-shadow: none;
+  padding-left: 2px;
+}
+
+.pop-btn.is-on {
+  color: var(--magenta);
+  box-shadow: inset 0 0 0 1.5px var(--magenta);
+}
+
+.pop-btn.pop-more {
+  margin-left: auto;
+}
+
+.card-pop-meta,
+.card-pop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.card-pop-meta > span:first-of-type:not(.pop-rating) {
+  color: #fff;
+}
+
+.pop-rating {
+  color: #ffc24a;
+}
+
+.card-pop-tags {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.card-pop-tags > span + span::before {
+  content: '•';
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-pop {
+    animation-duration: 0.01s;
+  }
+}

@@ -1,0 +1,420 @@
+.player-stage {
+  /* Medidas do Pause Ad (também posicionam o <video> encolhido) */
+  --pad: clamp(16px, 3.2vw, 56px);
+  --mini-w: clamp(220px, 24vw, 420px);
+  --mini-h: calc(var(--mini-w) * 9 / 16);
+  --caption: 40px;
+
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+  user-select: none;
+}
+
+.player-stage.idle,
+.player-stage.idle * {
+  cursor: none !important;
+}
+
+/* Backdrop por cima do vídeo até o primeiro quadro: nada de tela preta ao carregar. */
+.player-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.player-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(9, 9, 15, 0.2), rgba(9, 9, 15, 0.75) 80%),
+    linear-gradient(0deg, rgba(9, 9, 15, 0.7), transparent 40%);
+}
+
+.player-backdrop.hidden {
+  opacity: 0;
+}
+
+.player-backdrop-art {
+  position: absolute;
+  inset: 0;
+}
+
+.player-spinner {
+  position: absolute;
+  z-index: 34;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 25%, var(--sunset), var(--magenta), var(--violet));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: player-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.player-video {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  object-fit: contain;
+  transition:
+    left 0.55s var(--ease-out),
+    top 0.55s var(--ease-out),
+    width 0.55s var(--ease-out),
+    height 0.55s var(--ease-out),
+    border-radius 0.55s var(--ease-out),
+    box-shadow 0.55s;
+}
+
+/* Pause Ad aberto: o vídeo vira o mini-player do canto inferior esquerdo. */
+.ad-open .player-video {
+  left: var(--pad);
+  top: calc(100% - var(--pad) - var(--caption) - var(--mini-h));
+  width: var(--mini-w);
+  height: var(--mini-h);
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------------------------------------------------------------- controles */
+.player-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.player-ui.visible {
+  opacity: 1;
+}
+
+.player-ui.visible > * {
+  pointer-events: auto;
+}
+
+/* Fullscreen usa o mesmo container: as mesmas regras de HUD valem nos dois modos. */
+.player-stage:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------- áudio / legendas */
+.av-menu-wrap {
+  position: relative;
+}
+
+.icon-btn.ctrl.on {
+  color: var(--magenta);
+}
+
+.av-menu {
+  position: absolute;
+  right: -48px;
+  bottom: calc(100% + 12px);
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  min-width: 340px;
+  border-radius: var(--radius-l);
+  background: rgba(24, 22, 32, 0.86);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: av-in 0.18s var(--ease-out);
+}
+
+@keyframes av-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.av-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.av-head {
+  margin: 0 0 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.av-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-2);
+}
+
+.av-item:hover,
+.av-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+
+.av-item[aria-checked='true'] {
+  color: #fff;
+}
+
+.av-check {
+  flex: none;
+  opacity: 0;
+  color: var(--magenta);
+}
+
+.av-item[aria-checked='true'] .av-check {
+  opacity: 1;
+}
+
+/* Legendas nativas acima da barra de controles quando o HUD está visível. */
+.player-video::cue {
+  background: rgba(9, 9, 15, 0.7);
+  font-family: inherit;
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--pad) 60px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.player-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title,
+.player-live-line {
+  margin: 0;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-live-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.04em;
+}
+
+.player-big-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  padding-left: 6px;
+  border-radius: 50%;
+  background: rgba(9, 9, 15, 0.55);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+}
+
+.player-big-play:hover,
+.player-big-play:focus-visible {
+  transform: scale(var(--focus-scale));
+  box-shadow: 0 0 0 3px var(--magenta), 0 0 40px rgba(255, 0, 122, 0.5);
+}
+
+.player-bottom {
+  padding: 60px var(--pad) 18px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.icon-btn.ctrl {
+  color: #fff;
+}
+
+.icon-btn.ctrl:focus-visible {
+  box-shadow: 0 0 0 2px var(--magenta);
+}
+
+.player-time {
+  margin-left: 10px;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+}
+
+.seekbar.volume-bar {
+  width: 0;
+  opacity: 0;
+  transition: width 0.2s, opacity 0.2s;
+}
+
+.volume:hover .seekbar.volume-bar,
+.volume:focus-within .seekbar.volume-bar {
+  width: 90px;
+  opacity: 1;
+}
+
+/* Barra de busca: trilho branco translúcido + preenchimento Kinetic */
+.seekbar {
+  --p: 0%;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.seekbar::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, var(--sunset), var(--magenta), var(--violet)) 0 0 / var(--p) 100% no-repeat,
+    rgba(255, 255, 255, 0.25);
+}
+
+.seekbar::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.seekbar::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--kinetic-h);
+}
+
+.seekbar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 0, 122, 0.35);
+  transition: transform 0.15s;
+}
+
+.seekbar::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.seekbar:hover::-webkit-slider-thumb,
+.seekbar:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.3);
+}
+
+.player-hint,
+.player-error {
+  position: absolute;
+  z-index: 36;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.player-hint {
+  top: calc(50% + 70px);
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.player-error {
+  top: 50%;
+  translate: 0 -50%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: var(--radius-l);
+  background: var(--slate);
+}
+
+.player-error p {
+  margin: 0 0 16px;
+}
+
+.watch-missing {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 720px), (orientation: portrait) {
+  .player-stage {
+    --mini-w: calc(100vw - var(--pad) * 2);
+    --caption: 36px;
+  }
+  .player-top .watermark {
+    display: none;
+  }
+  .av-menu {
+    right: -40px;
+    min-width: min(320px, calc(100vw - 32px));
+  }
+}

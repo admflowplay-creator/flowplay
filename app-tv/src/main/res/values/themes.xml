@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="flow_obsidian_black">#FF09090F</color>
+    <color name="flow_icon_background">#FF0B0C12</color>
+
+    <!-- Janela já nasce Obsidian Black: sem "flash" cinza/branco antes do Compose desenhar. -->
+    <style name="Theme.FlowPlay" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/flow_obsidian_black</item>
+        <item name="android:colorBackground">@color/flow_obsidian_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

@@ -1,0 +1,400 @@
+/* Camadas: .pad-bg (20) < <video> mini (30) < .pad-layer (40) */
+.pad-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  animation: pad-fade 0.45s ease-out both;
+}
+
+.pad-creative {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pad-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: pad-float 12s ease-in-out infinite alternate;
+}
+
+.pad-blob.a {
+  width: 50vw;
+  height: 50vw;
+  right: -10vw;
+  top: -15vw;
+}
+
+.pad-blob.b {
+  width: 40vw;
+  height: 40vw;
+  left: 25vw;
+  bottom: -25vw;
+  background: rgba(255, 255, 255, 0.25);
+  animation-duration: 16s;
+}
+
+.pad-brand-mark {
+  position: absolute;
+  right: -2vw;
+  top: 40%;
+  font-size: 15vw;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.07);
+  transform: rotate(-8deg);
+}
+
+.pad-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 30% 30%, transparent 40%, rgba(0, 0, 0, 0.45));
+}
+
+@keyframes pad-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pad-float {
+  to {
+    transform: translate(-6%, 8%) scale(1.1);
+  }
+}
+
+.pad-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.pad-layer button {
+  pointer-events: auto;
+}
+
+/* ✕ Fechar anúncio */
+.pad-close {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px 0 18px;
+  border-radius: 999px;
+  background: rgba(9, 9, 15, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  font-size: 17px;
+  font-weight: 700;
+  animation: pad-in 0.5s 0.1s var(--ease-out) both;
+  transition: transform 0.18s var(--ease-out), background 0.18s, color 0.18s;
+}
+
+.pad-close:hover {
+  background: rgba(9, 9, 15, 0.7);
+}
+
+.pad-close:focus-visible {
+  background: #fff;
+  color: var(--obsidian);
+  transform: scale(var(--focus-scale));
+  box-shadow: 0 0 0 3px var(--magenta), 0 0 30px rgba(255, 0, 122, 0.5);
+}
+
+/* Texto da campanha */
+.pad-copy {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--pad) + 76px);
+  max-width: min(68%, 1100px);
+  animation: pad-in 0.6s 0.15s var(--ease-out) both;
+}
+
+.pad-brand {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pad-headline {
+  margin-top: 18px;
+  font-size: clamp(34px, 5.6vw, 96px);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.25);
+}
+
+.pad-headline span {
+  display: block;
+}
+
+.pad-subhead {
+  margin: 18px 0 0;
+  max-width: 640px;
+  font-size: clamp(15px, 1.35vw, 21px);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes pad-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Mini-player: moldura por cima do <video> encolhido */
+.pad-mini {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(var(--pad) + var(--caption));
+  width: var(--mini-w);
+  height: var(--mini-h);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  animation: pad-fade 0.3s 0.45s both;
+}
+
+.pad-mini-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Pílula escura atrás do ícone e do contador: legível mesmo sobre cenas claras. */
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  background: rgba(9, 9, 15, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.pad-mini-time {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pad-mini-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: rgba(9, 9, 15, 0.55);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s var(--ease-out), background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+.pad-mini-play:hover {
+  transform: scale(var(--focus-scale));
+}
+
+.pad-mini-play:focus-visible {
+  background: #fff;
+  color: var(--obsidian);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px var(--sunset), 0 0 0 5px var(--magenta), 0 0 36px rgba(255, 85, 0, 0.6);
+}
+
+.pad-mini-caption {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  height: var(--caption);
+  display: flex;
+  align-items: flex-end;
+  max-width: calc(var(--mini-w) * 1.8);
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: pad-fade 0.3s 0.45s both;
+}
+
+/* Parceiro: selo "Publicidade" + pílula com QR */
+.pad-partner-wrap {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100% - var(--mini-w) - var(--pad) * 3);
+  animation: pad-in 0.6s 0.25s var(--ease-out) both;
+}
+
+.pad-disclosure {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(9, 9, 15, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pad-partner {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 28px);
+  padding: 14px 14px 14px clamp(18px, 2vw, 32px);
+  border-radius: 28px;
+  text-align: left;
+  background: rgba(24, 22, 32, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s;
+}
+
+.pad-partner:hover,
+.pad-partner:focus-visible {
+  transform: scale(1.03);
+  box-shadow: inset 0 0 0 2px var(--magenta), 0 20px 50px -16px rgba(255, 0, 122, 0.55);
+}
+
+.pad-partner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pad-partner-text strong {
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+
+.pad-partner-url {
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sunset);
+}
+
+.pad-partner-hint {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.pad-qr {
+  flex: none;
+  width: clamp(76px, 7vw, 120px);
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.pad-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.when-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .when-pointer {
+    display: none;
+  }
+  .when-touch {
+    display: inline;
+  }
+}
+
+/* Celular em pé / tela estreita: parceiro empilhado acima do mini-player, que ocupa a largura toda. */
+@media (max-width: 720px), (orientation: portrait) {
+  .pad-close {
+    height: 44px;
+    padding: 0 16px 0 12px;
+    font-size: 15px;
+  }
+  .pad-copy {
+    top: calc(var(--pad) + 60px);
+    max-width: calc(100% - var(--pad) * 2);
+  }
+  .pad-partner-wrap {
+    left: var(--pad);
+    bottom: calc(var(--pad) + var(--caption) + var(--mini-h) + 16px);
+    max-width: none;
+  }
+  .pad-partner {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 10px 10px 16px;
+    border-radius: 20px;
+  }
+  .pad-qr {
+    width: 68px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  .pad-mini-caption {
+    max-width: calc(100% - var(--pad) * 2);
+  }
+}
+
+/* Pouca altura (celular deitado): texto menor para não encostar no mini-player. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .player-stage {
+    --mini-w: clamp(160px, 24vw, 220px);
+    --caption: 30px;
+  }
+  .pad-close {
+    height: 40px;
+    padding: 0 14px 0 10px;
+    font-size: 14px;
+  }
+  .pad-copy {
+    top: var(--pad);
+    max-width: calc(100% - 220px);
+  }
+  .pad-brand {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .pad-headline {
+    font-size: clamp(22px, 3.6vw, 34px);
+    margin-top: 10px;
+  }
+  .pad-subhead {
+    display: none;
+  }
+  .pad-mini-play {
+    width: 48px;
+    height: 48px;
+  }
+  .pad-mini-caption {
+    font-size: 13px;
+  }
+  .pad-qr {
+    width: 64px;
+    padding: 5px;
+  }
+  .pad-partner {
+    padding: 8px 8px 8px 16px;
+    border-radius: 18px;
+  }
+}

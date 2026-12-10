@@ -1,0 +1,208 @@
+.home {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-main {
+  flex: 1;
+  padding-bottom: 64px;
+  animation: tab-in 0.45s var(--ease-out);
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.anchor {
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+/* ---------------------------------------------------------------- Hero (Claquete) */
+/* ~72vh: a fileira "Continuar Assistindo" já aparece na primeira dobra. */
+.hero {
+  position: relative;
+  height: 72vh;
+  min-height: 480px;
+  max-height: 820px;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--topbar-h) + 32px) var(--safe-x) 48px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero-art .art-img {
+  animation: hero-zoom 30s ease-out both;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* Degradê escuro nas bordas: leitura à esquerda, transição suave para o Obsidian embaixo. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(9, 9, 15, 0.92) 0%, rgba(9, 9, 15, 0.55) 40%, rgba(9, 9, 15, 0) 72%),
+    linear-gradient(0deg, var(--obsidian) 0%, rgba(9, 9, 15, 0.6) 22%, transparent 48%),
+    linear-gradient(180deg, rgba(9, 9, 15, 0.7) 0%, transparent 22%);
+}
+
+.rail-first .rail {
+  margin-top: 8px;
+}
+
+.hero-content {
+  max-width: 760px;
+  animation: hero-in 0.8s var(--ease-out) both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.hero-title {
+  margin-top: 18px;
+  font-size: clamp(40px, 6.4vw, 96px);
+}
+
+.hero-meta {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.hero-desc {
+  margin: 12px 0 0;
+  max-width: 600px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  color: var(--text-2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ---------------------------------------------------------------- Canais */
+.live-pills {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 10;
+  margin-top: 18px;
+  padding-top: 4px;
+  background: linear-gradient(180deg, rgba(9, 9, 15, 0.92) 70%, rgba(9, 9, 15, 0));
+}
+
+/* Ponto vermelho pulsante antes dos títulos "ao vivo" */
+.rail-live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  vertical-align: 0.12em;
+  border-radius: 50%;
+  background: var(--live-red);
+  box-shadow: 0 0 10px var(--live-red);
+  animation: live-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.rail-count {
+  margin-left: 12px;
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.channel-grid-section {
+  margin-top: 20px;
+}
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 26px 18px;
+  padding: 0 var(--safe-x);
+}
+
+.channel-grid .card {
+  width: auto;
+}
+
+.empty-note {
+  margin: 0;
+  padding: 0 var(--safe-x);
+  color: var(--text-3);
+}
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px var(--safe-x);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.home-footer a {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.home-footer a:hover {
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    height: auto;
+    min-height: 72vh;
+    padding-bottom: 32px;
+  }
+  .hero-actions .btn {
+    flex: 1;
+  }
+  .channel-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px 12px;
+  }
+}
+
+.home-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Celular: espaço para o Dock inferior */
+@media (max-width: 760px) {
+  .home-main {
+    padding-bottom: 32px;
+  }
+  .home-footer {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}

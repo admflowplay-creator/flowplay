@@ -1,0 +1,66 @@
+.group-pills {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px var(--safe-x) 10px;
+  scrollbar-width: none;
+}
+
+.group-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.group-pill {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s, transform 0.18s var(--ease-out);
+}
+
+.group-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* Selecionada: vidro + borda Kinetic 2px + ponto */
+.group-pill.on {
+  background: var(--glass), var(--glass-fill);
+  color: #fff;
+}
+
+.group-pill.on::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--kinetic-h);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.group-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--magenta);
+  box-shadow: 0 0 8px var(--magenta);
+}
+
+/* Foco por teclado: preenchimento Kinetic */
+.group-pill:focus-visible {
+  background: var(--kinetic-h);
+  color: #fff;
+  transform: scale(var(--focus-scale));
+}

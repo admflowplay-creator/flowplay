@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Símbolo oficial Flow Play (SVG 256x256 da marca) -->
+    <group android:scaleX="0.4" android:scaleY="0.4" android:translateX="-0.8" android:translateY="2.8">
+        <!-- Fita inferior (play) -->
+        <path android:pathData="M84,222C68,230 52,218 52,200L52,174C52,184 62,190 74,184L176,134C186,129 186,121 176,116L112,82L134,62L208,102C228,113 228,141 208,152L84,222Z">
+            <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="68" android:startY="224" android:endX="220" android:endY="128">
+                <item android:offset="0" android:color="#FF6800FF" />
+                <item android:offset="0.55" android:color="#FFB800B5" />
+                <item android:offset="1" android:color="#FFFF5500" />
+            </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Haste do F -->
+        <path android:pathData="M52,72C52,46 72,30 98,34L112,36C92,40 84,54 84,74L84,198C84,214 70,226 56,218C53,216 52,211 52,204Z">
+            <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="48" android:startY="36" android:endX="216" android:endY="218">
+                <item android:offset="0" android:color="#FFFF5500" />
+                <item android:offset="0.52" android:color="#FFFF007A" />
+                <item android:offset="1" android:color="#FF6800FF" />
+            </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Barra superior (onda) -->
+        <path android:pathData="M52,74C52,46 76,28 106,34C132,39 156,54 182,46C190,43 196,52 190,60C174,82 144,86 114,78C96,73 84,79 84,94L52,94Z">
+            <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="52" android:startY="34" android:endX="196" android:endY="112">
+                <item android:offset="0" android:color="#FFFF7A00" />
+                <item android:offset="0.55" android:color="#FFFF5500" />
+                <item android:offset="1" android:color="#FFFF007A" />
+            </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Barra do meio -->
+        <path android:pathData="M78,112L142,112C154,112 162,119 162,128C162,137 154,144 142,144L84,144L84,166L52,166L52,130C52,119 62,112 78,112Z">
+            <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="68" android:startY="114" android:endX="162" android:endY="146">
+                <item android:offset="0" android:color="#FFFF007A" />
+                <item android:offset="1" android:color="#FFFF5500" />
+            </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Dobra (sombra) -->
+        <path android:pathData="M84,82L124,88L112,104L84,96Z">
+            <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="78" android:startY="74" android:endX="132" android:endY="124">
+                <item android:offset="0" android:color="#6109090F" />
+                <item android:offset="1" android:color="#0009090F" />
+            </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

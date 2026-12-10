@@ -1,0 +1,241 @@
+/* Um fundo só para a página inteira: os brilhos e as ondas atravessam as duas colunas
+   e se dissolvem em #09090F, sem corte vertical no meio. */
+.login {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(45% 60% at 8% 100%, rgba(255, 85, 0, 0.16), transparent 70%),
+    radial-gradient(40% 55% at 42% 0%, rgba(104, 0, 255, 0.22), transparent 70%),
+    radial-gradient(35% 45% at 85% 60%, rgba(255, 0, 122, 0.08), transparent 70%),
+    #09090f;
+}
+
+.login-ribbons {
+  z-index: -1;
+  opacity: 0.8;
+  /* as ondas perdem força para a direita, por trás do card */
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.25));
+  mask-image: linear-gradient(90deg, #000 35%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.25));
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px clamp(32px, 5vw, 80px);
+}
+
+.login-brand-copy {
+  padding-bottom: 4vh;
+}
+
+.login-headline {
+  font-size: clamp(36px, 4vw, 64px);
+  text-transform: none;
+}
+
+.login-headline .gradient-text {
+  white-space: nowrap;
+}
+
+.login-features {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  font-size: 17px;
+  color: var(--text-2);
+}
+
+.login-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-features svg {
+  color: var(--magenta);
+}
+
+.login-main {
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+/* Glassmorphism escuro: Warm Slate 72% + desfoque do que passa por trás. */
+.login-card {
+  width: min(420px, 100%);
+  padding: 36px 32px 28px;
+  border-radius: 24px;
+  background: rgba(24, 22, 32, 0.72);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 40px 100px -40px rgba(0, 0, 0, 0.9);
+}
+
+.login-mobile-brand {
+  display: none;
+  margin-bottom: 28px;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.login-sub {
+  margin: 6px 0 26px;
+  color: var(--text-3);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-m);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(9, 9, 15, 0.55);
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 110px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(142, 139, 154, 0.7);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 4px rgba(255, 0, 122, 0.18);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--live-red);
+}
+
+.field-error {
+  font-weight: 500;
+  color: #ff6b77;
+}
+
+.field-password {
+  position: relative;
+}
+
+.field-password input {
+  padding-right: 52px;
+}
+
+.field-password .icon-btn {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
+
+.login-submit,
+.login-guest {
+  width: 100%;
+}
+
+.login-submit {
+  margin-top: 6px;
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.login-demo {
+  margin: 18px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.login-partner {
+  margin: 18px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.login-partner a {
+  color: var(--sunset);
+  font-weight: 700;
+}
+
+.login-partner a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login-brand {
+    display: none;
+  }
+  .login-mobile-brand {
+    display: block;
+  }
+  .login-card {
+    background: transparent;
+    box-shadow: none;
+    padding: 12px 8px;
+  }
+  .login-card.gborder::before {
+    display: none;
+  }
+}

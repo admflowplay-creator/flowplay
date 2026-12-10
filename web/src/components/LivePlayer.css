@@ -1,0 +1,302 @@
+/* Player ao vivo da aba Canais: ~45% da altura da tela, informações no canto inferior. */
+.live-player {
+  /* Medidas do Pause Ad (as mesmas do player cheio) */
+  --pad: clamp(16px, 3.2vw, 56px);
+  --mini-w: clamp(220px, 24vw, 420px);
+  --mini-h: calc(var(--mini-w) * 9 / 16);
+  --caption: 40px;
+
+  position: relative;
+  margin: calc(var(--topbar-h) + 8px) var(--safe-x) 0;
+  height: clamp(360px, 45vh, 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.live-player:fullscreen {
+  margin: 0;
+  border-radius: 0;
+  height: 100vh;
+}
+
+.lp-poster,
+.lp-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.lp-poster .art-img {
+  animation: ken-burns 24s ease-in-out infinite alternate;
+}
+
+@keyframes ken-burns {
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+
+.lp-video {
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    left 0.55s var(--ease-out),
+    top 0.55s var(--ease-out),
+    width 0.55s var(--ease-out),
+    height 0.55s var(--ease-out),
+    border-radius 0.55s var(--ease-out);
+}
+
+.is-ready .lp-video {
+  opacity: 1;
+}
+
+.live-player:fullscreen .lp-video {
+  object-fit: contain;
+}
+
+.lp-video::cue {
+  background: rgba(9, 9, 15, 0.75);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.9em;
+}
+
+/* Degradê de leitura: forte à esquerda e na base, a imagem respira à direita. */
+.lp-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(9, 9, 15, 0.9) 0%, rgba(9, 9, 15, 0.55) 40%, rgba(9, 9, 15, 0) 72%),
+    linear-gradient(0deg, rgba(9, 9, 15, 0.95) 0%, rgba(9, 9, 15, 0.25) 45%, transparent 65%);
+}
+
+.lp-info {
+  max-width: 900px;
+  padding: 0 clamp(20px, 3vw, 44px) clamp(20px, 2.6vw, 36px);
+  animation: lp-in 0.5s var(--ease-out);
+}
+
+@keyframes lp-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.live-header-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.live-title {
+  margin-top: 10px;
+  font-size: clamp(24px, 3vw, 44px);
+}
+
+.live-timeline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  max-width: 460px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-timeline .progress {
+  flex: 1;
+  height: 4px;
+}
+
+.live-next {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.live-next strong {
+  color: var(--text-2);
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lp-round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--obsidian);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s;
+}
+
+.lp-round:hover,
+.lp-round:focus-visible {
+  transform: scale(var(--focus-scale));
+  box-shadow: 0 0 0 3px rgba(255, 0, 122, 0.8);
+  outline: none;
+}
+
+.lp-actions .btn.is-on {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Áudio / Legendas */
+.lp-av-wrap {
+  position: relative;
+}
+
+.lp-av-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  min-width: 340px;
+  border-radius: var(--radius-l);
+  background: rgba(24, 22, 32, 0.9);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: lp-in 0.18s var(--ease-out);
+}
+
+.lp-av-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-av-head {
+  margin: 0 0 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.lp-av-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-2);
+}
+
+.lp-av-item:hover,
+.lp-av-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+
+.lp-av-item[aria-checked='true'] {
+  color: #fff;
+}
+
+.lp-av-check {
+  flex: none;
+  opacity: 0;
+  color: var(--magenta);
+}
+
+.lp-av-item[aria-checked='true'] .lp-av-check {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- Pause Ad imersivo
+   O container vira tela cheia (fixed) e o próprio <video> encolhe para o mini-player. */
+.live-player.ad-open {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  margin: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+.live-player.ad-open .lp-video {
+  z-index: 30;
+  opacity: 1;
+  left: var(--pad);
+  top: calc(100% - var(--pad) - var(--caption) - var(--mini-h));
+  width: var(--mini-w);
+  height: var(--mini-h);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85);
+}
+
+.live-player.ad-open .lp-info,
+.live-player.ad-open .lp-scrim {
+  visibility: hidden;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .live-player {
+    --mini-w: clamp(160px, 24vw, 220px);
+    --caption: 30px;
+  }
+}
+
+@media (max-width: 720px) {
+  .live-player {
+    margin: calc(var(--topbar-h) + 4px) 12px 0;
+    height: auto;
+    min-height: 0;
+    padding-top: 150px;
+  }
+  .lp-scrim {
+    background: linear-gradient(0deg, rgba(9, 9, 15, 0.96) 0%, rgba(9, 9, 15, 0.55) 55%, rgba(9, 9, 15, 0.1) 100%);
+  }
+  .lp-actions {
+    display: grid;
+    grid-template-columns: 44px 1fr 1fr;
+    gap: 8px;
+  }
+  .lp-actions .btn {
+    width: 100%;
+    padding: 0 10px;
+  }
+  .lp-actions > :last-child {
+    grid-column: 1 / -1;
+  }
+  .lp-av-menu {
+    min-width: 0;
+    width: min(320px, calc(100vw - 48px));
+  }
+}

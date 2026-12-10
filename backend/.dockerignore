@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.db
+.pytest_cache
+tests
+
+# Credenciais do Firebase (conta de serviço) e variáveis locais: nunca versionar
+.env
+*firebase-adminsdk*.json
+serviceAccount*.json
+service-account*.json

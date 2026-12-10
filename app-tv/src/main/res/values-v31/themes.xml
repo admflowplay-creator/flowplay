@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash do sistema (Android 12+): fundo Obsidian e símbolo Flow Play, emendando no FlowSplash. -->
+    <style name="Theme.FlowPlay" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/flow_obsidian_black</item>
+        <item name="android:colorBackground">@color/flow_obsidian_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/flow_obsidian_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/flow_obsidian_black</item>
+    </style>
+</resources>

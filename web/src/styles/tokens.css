@@ -1,0 +1,55 @@
+/* Design system Flow Play — espelho de FlowTokens.kt (:core). */
+:root {
+  /* Paleta da marca */
+  --obsidian: #09090f;
+  --sunset: #ff5500;
+  --magenta: #ff007a;
+  --violet: #6800ff;
+  --slate: #181620;
+  --slate-raised: #221f2c;
+  --white: #ffffff;
+  --muted: #8e8b9a;
+  --icon-bg: #0b0c12;
+  --live-red: #ff2d3d;
+
+  /* Texto */
+  --text: var(--white);
+  --text-2: rgba(255, 255, 255, 0.8);
+  --text-3: var(--muted);
+
+  /* Vidro */
+  --glass-top: rgba(255, 255, 255, 0.15);
+  --glass-bottom: rgba(255, 255, 255, 0.04);
+  --glass-fill: rgba(24, 22, 32, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  --glass-border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08), rgba(255, 0, 122, 0.25));
+
+  /* Degradês Liquid Kinetic */
+  --kinetic: linear-gradient(135deg, var(--sunset), var(--magenta) 52%, var(--violet));
+  --kinetic-h: linear-gradient(90deg, var(--sunset), var(--magenta) 52%, var(--violet));
+  --sunset-magenta: linear-gradient(135deg, var(--sunset), var(--magenta));
+  --magenta-violet: linear-gradient(135deg, var(--magenta), var(--violet));
+
+  /* Tipografia */
+  --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* "Liquid Display": até chegar o arquivo da fonte, Inter Black com tracking fechado. */
+  --font-display: var(--font-ui);
+
+  /* Espaçamento e forma */
+  --safe-x: clamp(16px, 4vw, 64px);
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --topbar-h: 76px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-scale: 1.06;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --topbar-h: 64px;
+  }
+}

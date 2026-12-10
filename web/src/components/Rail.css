@@ -1,0 +1,68 @@
+.rail {
+  margin-top: 36px;
+}
+
+.rail-title {
+  margin: 0 0 14px;
+  padding: 0 var(--safe-x);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.rail-viewport {
+  position: relative;
+}
+
+.rail-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--safe-x);
+  /* espaço para o card em foco crescer 1.06x sem cortar */
+  padding: 14px var(--safe-x) 18px;
+  margin: -14px 0 -18px;
+  scrollbar-width: none;
+}
+
+.rail-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-track > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+.rail-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--safe-x);
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.rail-arrow.left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(9, 9, 15, 0.9), transparent);
+}
+
+.rail-arrow.right {
+  right: 0;
+  background: linear-gradient(-90deg, rgba(9, 9, 15, 0.9), transparent);
+}
+
+@media (hover: hover) {
+  .rail-viewport:hover .rail-arrow {
+    opacity: 1;
+  }
+}

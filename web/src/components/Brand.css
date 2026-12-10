@@ -1,0 +1,61 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  line-height: 1;
+}
+
+.wordmark-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28em;
+}
+
+.wordmark-name {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.wordmark-division {
+  font-size: 0.38em;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+}
+
+.watermark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+}
+
+.ribbons {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ribbons svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 200%;
+  height: 70%;
+  transform: translateY(-50%);
+}
+
+.ribbons path {
+  animation: ribbon-flow linear infinite;
+}
+
+@keyframes ribbon-flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
