@@ -15,6 +15,7 @@ google-services.json
 # Node / Web
 node_modules/
 dist/
+.vite/
 .firebase/
 firebase-debug.log
 
