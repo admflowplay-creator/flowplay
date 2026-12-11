@@ -36,10 +36,10 @@ firebase login
 cd web
 cp .env.production.example .env.production   # ajuste VITE_API_URL para a URL do Render + /api/v1
 npm run build
-firebase deploy --only hosting --project SEU-PROJETO
+firebase deploy --only hosting   # projeto flowplay-5642b (.firebaserc), site "flowplay" (firebase.json)
 ```
 
-`VITE_API_URL` entra no build (não é lida em tempo de execução): mudou a URL da API, gere o build de novo. No Render, `CORS_ORIGINS` precisa conter `https://SEU-PROJETO.web.app` e `https://SEU-PROJETO.firebaseapp.com`.
+`VITE_API_URL` entra no build (não é lida em tempo de execução): mudou a URL da API, gere o build de novo. No Render, `CORS_ORIGINS` precisa conter `https://flowplay.web.app` e `https://flowplay.firebaseapp.com`.
 
 ## Rotas
 

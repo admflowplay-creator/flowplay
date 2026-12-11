@@ -36,9 +36,9 @@ Testes: `pip install -r requirements-dev.txt && pytest`. A suíte roda duas veze
 | Variável | Valor |
 |---|---|
 | `FIREBASE_CREDENTIALS_JSON` | Firebase Console > Configurações do projeto > Contas de serviço > Gerar nova chave privada; cole o conteúdo do JSON |
-| `CORS_ORIGINS` | `https://SEU-PROJETO.web.app,https://SEU-PROJETO.firebaseapp.com` (e o domínio próprio, se houver) |
+| `CORS_ORIGINS` | `https://flowplay.web.app,https://flowplay.firebaseapp.com` (e o domínio próprio, se houver) |
 | `PUBLIC_API_URL` | `https://flowplay-api.onrender.com` (a URL do serviço) |
-| `MEDIA_BASE_URL` | `https://SEU-PROJETO.web.app` (as imagens `/media/*.jpg` ficam no Hosting; os apps Android precisam da URL completa) |
+| `MEDIA_BASE_URL` | `https://flowplay.web.app` (as imagens `/media/*.jpg` ficam no Hosting; os apps Android precisam da URL completa) |
 
 **Hibernação.** O Render Free dorme após 15 min sem tráfego, e a primeira requisição depois disso leva de 30 a 60 s (o boot também recarrega o cache do Firestore). `GET /health` é público, não toca no banco e aceita `HEAD`: aponte um monitor de uptime (UptimeRobot, cron-job.org) para `https://flowplay-api.onrender.com/health` a cada 10 min. Resposta: `{"status": "ok", "db": "firestore"}` (ou `"sqlite"`).
 

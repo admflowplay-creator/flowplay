@@ -21,12 +21,12 @@ services:
       # Conteúdo do JSON da conta de serviço do Firebase (ou o mesmo JSON em base64).
       - key: FIREBASE_CREDENTIALS_JSON
         sync: false
-      # Ex.: https://SEU-PROJETO.web.app,https://SEU-PROJETO.firebaseapp.com
+      # Ex.: https://flowplay.web.app,https://flowplay.firebaseapp.com
       - key: CORS_ORIGINS
         sync: false
       # Ex.: https://flowplay-api.onrender.com (link rastreável do QR Code do Pause Ad)
       - key: PUBLIC_API_URL
         sync: false
-      # Ex.: https://SEU-PROJETO.web.app (imagens /media/*.jpg servidas pelo Hosting, usadas pelos apps Android)
+      # Ex.: https://flowplay.web.app (imagens /media/*.jpg servidas pelo Hosting, usadas pelos apps Android)
       - key: MEDIA_BASE_URL
         sync: false
